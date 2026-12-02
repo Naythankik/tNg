@@ -31,7 +31,7 @@ function Footer() {
   return (
     <footer className="border-t border-stone-200 bg-white">
       <div className="mx-auto max-w-5xl px-6 py-8 text-center text-sm text-stone-500">
-        <p className="font-medium text-brand-navy">Your Yummy's Delight</p>
+        <p className="font-medium text-brand-navy">Your Tummy's Delight</p>
         <div className="mt-3 flex items-center justify-center gap-3">
           <a
             href={contactLink}

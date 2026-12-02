@@ -3,7 +3,7 @@ import { buildWhatsAppInquiryLink } from '../utils/whatsapp';
 import { BUSINESS_WHATSAPP_NUMBER } from '../constants';
 import Seo from '../components/Seo';
 
-const TRUST_BADGES = ['100% Preservatives Free', '100% Cow Milk', '100% Homemade', '100% Natural Sweetener'];
+const TRUST_BADGES = ['100% Preservatives Free', '100% Fresh Milk', '100% Homemade', '100% Natural Sweetener'];
 
 const OFFERINGS = [
   {
@@ -68,12 +68,12 @@ const FAQS = [
   {
     question: 'What are your parfaits made with?',
     answer:
-      'Everything is homemade with cow milk and a natural sweetener, and we use no preservatives.',
+      'Everything is homemade with fresh milk and a natural sweetener, and we use no preservatives.',
   },
   {
     question: 'Do you have allergen information?',
     answer:
-      'Our parfaits contain dairy because they are made with cow milk. If you have an allergy or dietary need, tell us before you order and we will advise you.',
+      'Our parfaits contain dairy because they are made with fresh milk. If you have an allergy or dietary need, tell us before you order and we will advise you.',
   },
   {
     question: 'Can I ask for a custom order?',
@@ -124,11 +124,11 @@ function Landing() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
             <h1 className="text-4xl font-semibold tracking-tight text-brand-navy sm:text-5xl">
-              Homemade fruit parfaits, made fresh for you
+              Fruit parfaits and healthy treats made just for you
             </h1>
             <p className="mt-4 text-lg text-stone-600">
-              Take n Go Confectionery makes fruit parfaits by hand in Lagos and Ibadan, whether it's one cup for
-              yourself, a spread for a private gathering, or catering for your next event.
+              Take n Go Confectionery makes fruit parfaits, yoghurt and its products, and other healthy treats in
+              Lagos and Ibadan, whether it's one cup for yourself, a spread for a private gathering, or catering for your next event.
             </p>
             <TrustBadges className="mt-6" />
             <div className="mt-8 flex flex-wrap gap-3">
@@ -257,7 +257,7 @@ function Landing() {
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-14 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-brand-navy">Your Yummy's Delight</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-brand-navy">Your Tummy's Delight</h2>
         <p className="mx-auto mt-3 max-w-xl text-stone-600">
           Every parfait is made fresh to order, no shortcuts, no preservatives. Ready to see
           what's on the menu today?
