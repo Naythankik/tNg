@@ -29,6 +29,69 @@ const OFFERINGS = [
   },
 ];
 
+const ORDER_STEPS = [
+  {
+    title: 'Pick your parfait',
+    description: 'Browse the menu and choose what you like, or tell us what you have in mind.',
+  },
+  {
+    title: 'Message us on WhatsApp',
+    description: 'Send us your order, the date you need it, and your location in Lagos or Ibadan.',
+  },
+  {
+    title: 'Enjoy it fresh',
+    description: "We confirm the details, make your parfait fresh, and get it to you.",
+  },
+];
+
+const SERVICE_AREAS = [
+  { city: 'Lagos', note: 'Message us your area to confirm delivery or pickup.' },
+  { city: 'Ibadan', note: 'Message us your area to confirm delivery or pickup.' },
+];
+
+const FAQS = [
+  {
+    question: 'How do I place an order?',
+    answer:
+      'Browse the menu, then message us on WhatsApp with what you would like, the date you need it, and your location. We will confirm the details with you.',
+  },
+  {
+    question: 'Where do you deliver?',
+    answer:
+      'We make parfaits for customers in Lagos and Ibadan. Delivery depends on your location, so message us your area and we will confirm what is possible.',
+  },
+  {
+    question: 'How far ahead should I order for an event or gathering?',
+    answer:
+      'As early as you can. For weddings, corporate events and large parties, message us the date and the number of guests so we can plan your order properly.',
+  },
+  {
+    question: 'What are your parfaits made with?',
+    answer:
+      'Everything is homemade with cow milk and a natural sweetener, and we use no preservatives.',
+  },
+  {
+    question: 'Do you have allergen information?',
+    answer:
+      'Our parfaits contain dairy because they are made with cow milk. If you have an allergy or dietary need, tell us before you order and we will advise you.',
+  },
+  {
+    question: 'Can I ask for a custom order?',
+    answer:
+      'Yes. Tell us what you have in mind, whether it is a gathering or a custom packaging request, and we will let you know what we can do.',
+  },
+];
+
+const FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+
 function TrustBadges({ className = '' }) {
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
@@ -128,6 +191,69 @@ function Landing() {
             })}
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 py-14">
+        <h2 className="text-center text-2xl font-semibold tracking-tight text-brand-navy">How to Order</h2>
+        <p className="mx-auto mt-2 max-w-xl text-center text-stone-500">Ordering takes three simple steps.</p>
+        <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {ORDER_STEPS.map((step, index) => (
+            <li key={step.title} className="rounded-xl border border-stone-200 bg-white p-6 text-center">
+              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
+                {index + 1}
+              </span>
+              <h3 className="mt-3 text-lg font-semibold text-brand-navy">{step.title}</h3>
+              <p className="mt-2 text-sm text-stone-600">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-y border-stone-200 bg-white">
+        <div className="mx-auto max-w-5xl px-6 py-14">
+          <h2 className="text-center text-2xl font-semibold tracking-tight text-brand-navy">
+            Where We Deliver
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-center text-stone-500">
+            We make parfaits for customers in Lagos and Ibadan.
+          </p>
+          <div className="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
+            {SERVICE_AREAS.map((area) => (
+              <div key={area.city} className="rounded-xl border border-stone-200 p-6 text-center">
+                <h3 className="text-lg font-semibold text-brand-navy">{area.city}</h3>
+                <p className="mt-2 text-sm text-stone-600">{area.note}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <a
+              href={generalInquiryLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center rounded-lg border border-brand-navy px-5 py-2.5 text-sm font-medium text-brand-navy transition hover:bg-brand-sky-light"
+            >
+              Check your area on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 py-14">
+        <h2 className="text-center text-2xl font-semibold tracking-tight text-brand-navy">
+          Frequently Asked Questions
+        </h2>
+        <div className="mt-8 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+          {FAQS.map((faq) => (
+            <details key={faq.question} className="group p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-navy">
+                {faq.question}
+                <span className="text-brand transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-3 text-sm text-stone-600">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-14 text-center">
