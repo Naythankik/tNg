@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getCategories, getProducts } from '../lib/api';
 import ProductCard from '../components/ProductCard';
+import Seo from '../components/Seo';
 
 function Menu() {
   const [categories, setCategories] = useState([]);
@@ -26,6 +27,11 @@ function Menu() {
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-10">
+      <Seo
+        title="Parfait Menu, Lagos & Ibadan"
+        description="Browse our menu of homemade fruit parfaits and treats in Lagos and Ibadan, made fresh to order. Order directly on WhatsApp."
+        path="/menu"
+      />
       <div className="mb-8">
         <h1 className="text-2xl font-semibold tracking-tight text-brand-navy">Our Menu</h1>
         <p className="text-sm text-stone-500">Browse what's available, order straight to WhatsApp.</p>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { buildWhatsAppInquiryLink } from '../utils/whatsapp';
 import { BUSINESS_WHATSAPP_NUMBER } from '../constants';
+import Seo from '../components/Seo';
 
 const TRUST_BADGES = ['100% Preservatives Free', '100% Cow Milk', '100% Homemade', '100% Natural Sweetener'];
 
@@ -51,6 +52,11 @@ function Landing() {
 
   return (
     <main>
+      <Seo
+        title="Homemade Fruit Parfaits in Lagos & Ibadan"
+        description="Fresh homemade fruit parfaits in Lagos and Ibadan, made with fresh milk, natural sweetener and no preservatives. Solo treats, private gatherings and event catering."
+        path="/"
+      />
       <section className="mx-auto max-w-5xl px-6 py-14">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
@@ -58,7 +64,7 @@ function Landing() {
               Homemade fruit parfaits, made fresh for you
             </h1>
             <p className="mt-4 text-lg text-stone-600">
-              Take n Go Confectionery makes fruit parfaits by hand, whether it's one cup for
+              Take n Go Confectionery makes fruit parfaits by hand in Lagos and Ibadan, whether it's one cup for
               yourself, a spread for a private gathering, or catering for your next event.
             </p>
             <TrustBadges className="mt-6" />
